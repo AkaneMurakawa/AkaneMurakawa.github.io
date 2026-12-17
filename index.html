@@ -1,59 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Am杂货店 —— 一些自己写的工具、故事和小游戏。">
   <title>Am杂货店</title>
   <style>
+    :root {
+      --ink: #242220;
+      --muted: #726b62;
+      --faint: #9b938a;
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --line: #e9e3d9;
+      --serif: Georgia, "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      --purple: #8163bd;
-      text-align: center;
-      color: pink;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 76px 24px 56px;
+      color: var(--ink);
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 460px at 6% -10%, #f3ece0 0%, rgba(243, 236, 224, 0) 70%),
+        radial-gradient(720px 400px at 100% 0%, #eef1ea 0%, rgba(238, 241, 234, 0) 65%);
+      background-repeat: no-repeat;
     }
 
-    a {
-      color: pink;
+    .shell {
+      width: 100%;
+      max-width: 860px;
+    }
+
+    /* ---------- 页头 ---------- */
+    .kicker {
+      margin: 0 0 18px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--faint);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .lead {
+      max-width: 34em;
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .rule {
+      margin: 34px 0 28px;
+      border: none;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---------- 卡片 ---------- */
+    .list {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      height: 100%;
+      padding: 22px 22px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: inherit;
       text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
-    a:hover {
-      border-bottom: 1px solid var(--purple);
-      color: var(--purple);
-      text-decoration: none;
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
     }
 
-    .container {
-      padding: 100px 100px;
-      text-align: left;
-      vertical-align: middle;
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #ddd4c6;
+      box-shadow: 0 18px 34px -26px rgba(60, 48, 30, 0.75);
+      outline: none;
+    }
+
+    .card:hover::after,
+    .card:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .c-tool {
+      --accent: #3f7d6a;
+    }
+
+    .c-novel {
+      --accent: #b07a4f;
+    }
+
+    .c-snake {
+      --accent: #7a5fc0;
+    }
+
+    .c-2048 {
+      --accent: #d18c5b;
+    }
+
+    .tile {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--tint);
+    }
+
+    .c-tool .tile {
+      --tint: #e7f0ec;
+    }
+
+    .c-novel .tile {
+      --tint: #f7ece2;
+    }
+
+    .c-snake .tile {
+      --tint: #eee8fa;
+    }
+
+    .c-2048 .tile {
+      --tint: #fbeade;
+    }
+
+    .body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .desc {
+      margin: 8px 0 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .more {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      transition: color 0.24s ease;
+    }
+
+    .more i {
+      font-style: normal;
+      transition: transform 0.24s ease;
+    }
+
+    .card:hover .more {
+      color: var(--accent);
+    }
+
+    .card:hover .more i {
+      transform: translate(2px, -2px);
+    }
+
+    /* ---------- 页脚 ---------- */
+    footer {
+      margin-top: 40px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 44px 20px 36px;
+      }
+
+      .rule {
+        margin: 26px 0 22px;
+      }
+
+      .card {
+        padding: 18px 18px 16px;
+        gap: 13px;
+      }
+
+      .card::after {
+        left: 18px;
+        right: 18px;
+      }
+
+      .tile {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+
+      .name {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .card::after,
+      .more,
+      .more i {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <div class="main">
+  <div class="shell">
+    <header>
+      <p class="kicker">4 件货品 &middot; 常年在架</p>
       <h1>Am杂货店</h1>
-      <ul>
-        <li>
-          <h3><a href="https://akanemurakawa.github.io/score-ruler/" target="_blank">做好人买好股</a></h3>
-        </li>
-        <li>
-          <h3><a href="https://akanemurakawa.github.io/my-beautiful-classmate-on-campus/" target="_blank">《忆校园之我的美女同学》</a></h3>
-        </li>
-        <li>
-          <h3><a href="./game/snake/index.html" target="_blank">贪吃蛇</a></h3>
-        </li>
-        <li>
-          <h3><a href="./game/2048/index.html" target="_blank">2048</a></h3>
-        </li>
-      </ul>
+      <p class="lead">一个算股票分的尺子、一本十来年前的校园小说，还有两个闲时写的小游戏，都摆在这儿了。</p>
+    </header>
 
-    </div>
+    <hr class="rule">
+
+    <ul class="list">
+      <li>
+        <a class="card c-tool" href="https://akanemurakawa.github.io/score-ruler/" target="_blank" rel="noopener">
+          <span class="tile">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 20V13" stroke="#3f7d6a" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M10 20V9" stroke="#3f7d6a" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M16 20V15" stroke="#3f7d6a" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M4.5 5.5l4-2 5 2.5 6-3" fill="none" stroke="#3f7d6a" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+            </svg>
+          </span>
+          <span class="body">
+            <span class="head">
+              <span class="name">做好人买好股</span>
+              <span class="chip">工具</span>
+            </span>
+            <span class="desc">输入任意 6 位 A 股 / ETF 代码，当场联网抓行情、财报与分红，按高股息、低估值打一把分。</span>
+            <span class="more">打开打分尺 <i>&#8599;</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="card c-novel" href="https://akanemurakawa.github.io/my-beautiful-classmate-on-campus/" target="_blank"
+          rel="noopener">
+          <span class="tile">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M12 6.2C10.2 4.9 7.8 4.4 5 4.6v13c2.8-.2 5.2.3 7 1.6 1.8-1.3 4.2-1.8 7-1.6v-13c-2.8-.2-5.2.3-7 1.6z"
+                fill="none" stroke="#b07a4f" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M12 6.2v13" stroke="#b07a4f" stroke-width="1.5" stroke-linecap="round" opacity=".6" />
+            </svg>
+          </span>
+          <span class="body">
+            <span class="head">
+              <span class="name">忆校园之我的美女同学</span>
+              <span class="chip">小说</span>
+            </span>
+            <span class="desc">32 篇、约 9.3 万字的校园长篇，2014 年写完，如今重新排成网页，安安静静地读。</span>
+            <span class="more">开始阅读 <i>&#8599;</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="card c-snake" href="./game/snake/index.html" target="_blank" rel="noopener">
+          <span class="tile">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M6 18.5c0-3.4 2.7-4.9 6-4.9s6-1.5 6-4.9" fill="none" stroke="#7a5fc0"
+                stroke-width="4" stroke-linecap="round" />
+              <circle cx="18" cy="7" r="2.7" fill="#7a5fc0" />
+            </svg>
+          </span>
+          <span class="body">
+            <span class="head">
+              <span class="name">贪吃蛇</span>
+              <span class="chip">小游戏</span>
+            </span>
+            <span class="desc">方向键控制，空格开始或暂停，越吃越快，撞墙和咬到自己都算输。</span>
+            <span class="more">开一局 <i>&#8594;</i></span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="card c-2048" href="./game/2048/index.html" target="_blank" rel="noopener">
+          <span class="tile">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="9.5" height="9.5" rx="2" fill="#f2d2b4" />
+              <rect x="13" y="1.5" width="9.5" height="9.5" rx="2" fill="#e8b78c" />
+              <rect x="1.5" y="13" width="9.5" height="9.5" rx="2" fill="#dfa372" />
+              <rect x="13" y="13" width="9.5" height="9.5" rx="2" fill="#d18c5b" />
+            </svg>
+          </span>
+          <span class="body">
+            <span class="head">
+              <span class="name">2048</span>
+              <span class="chip">小游戏</span>
+            </span>
+            <span class="desc">方向键滑动合并数字，一路叠到 2048，代价是永远空不出那块角。</span>
+            <span class="more">开一局 <i>&#8594;</i></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>&copy; 2026 Am杂货店</footer>
   </div>
-
 </body>
 
 </html>
