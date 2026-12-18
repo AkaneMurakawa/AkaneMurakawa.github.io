@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./favicon.svg">
   <meta name="theme-color" content="#faf8f4">
   <meta name="description" content="Am杂货店 —— 一些自己写的工具、故事和小游戏。">
   <title>Am杂货店</title>
@@ -125,6 +127,18 @@
       transform: scaleX(1);
     }
 
+    .list > li.wide {
+      grid-column: 1 / -1;
+    }
+
+    .list > li.wide .name {
+      font-size: 19px;
+    }
+
+    .c-book {
+      --accent: #c0544a;
+    }
+
     .c-tool {
       --accent: #3f7d6a;
     }
@@ -153,6 +167,10 @@
 
     .c-tool .tile {
       --tint: #e7f0ec;
+    }
+
+    .c-book .tile {
+      --tint: #f8e7e4;
     }
 
     .c-novel .tile {
@@ -284,14 +302,36 @@
 <body>
   <div class="shell">
     <header>
-      <p class="kicker">4 件货品 &middot; 常年在架</p>
+      <p class="kicker">5 件货品 &middot; 常年在架</p>
       <h1>Am杂货店</h1>
-      <p class="lead">一个算股票分的尺子、一本十来年前的校园小说，还有两个闲时写的小游戏，都摆在这儿了。</p>
+      <p class="lead">一本李大霄的书、一把算股票分的尺子、一本十来年前的校园小说，还有两个闲时写的小游戏，都摆在这儿了。</p>
     </header>
 
     <hr class="rule">
 
     <ul class="list">
+      <li class="wide">
+        <a class="card c-book" href="https://akanemurakawa.github.io/lidaxiao.io/" target="_blank"
+          rel="noopener">
+          <span class="tile">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M3.5 17.5l5.5-5.5 3.5 3.5 7-7.5" fill="none" stroke="#c0544a" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.5 8h5v5" fill="none" stroke="#c0544a" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="body">
+            <span class="head">
+              <span class="name">李大霄 粉丝站</span>
+              <span class="chip">书</span>
+            </span>
+            <span class="desc">《李大霄投资战略》在线阅读：五大部、102 篇、约 206 千字，从人性的弱点讲到 5178 点的「地球顶」，可以一篇篇往下翻。</span>
+            <span class="more">打开这本书 <i>&#8599;</i></span>
+          </span>
+        </a>
+      </li>
+
       <li>
         <a class="card c-tool" href="https://akanemurakawa.github.io/score-ruler/" target="_blank" rel="noopener">
           <span class="tile">
